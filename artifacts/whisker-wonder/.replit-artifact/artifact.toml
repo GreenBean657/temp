@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Whisker & Wonder"
+description = "A playful editorial website celebrating the curious, cozy, and wonderfully strange world of cats."
+version = "1.0.0"
+id = "artifacts/whisker-wonder"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22036
+
+[services.development]
+run = "pnpm --filter @workspace/whisker-wonder run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/whisker-wonder", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/whisker-wonder/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22036"
+BASE_PATH = "/"
